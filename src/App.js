@@ -1,6 +1,53 @@
 import React, { useState, useEffect } from "react";
 
 /**
+ * ============================================================
+ * SHOPCART - ADD TO CART APPLICATION
+ * ============================================================
+ * 
+ * Architecture: Component-based with Props-driven data flow
+ * 
+ * All state is managed in the parent App component and passed
+ * down to child components via props. No global state library used.
+ * 
+ * COMPONENT HIERARCHY & PROPS FLOW:
+ * 
+ * App (Parent Component - manages all state)
+ * │
+ * ├── Toast Component
+ * │   Props: toast {show, message, type}, onClose()
+ * │
+ * ├── Navbar Component
+ * │   Props: cartCount, onCartClick(), badgeBounce
+ * │
+ * ├── SkeletonGrid Component (no props - loading placeholder)
+ * │
+ * ├── ProductList Component
+ * │   Props: products[], onAddToCart(), cart[]
+ * │   │
+ * │   └── ProductCard Component (child of ProductList)
+ * │       Props: product{}, onAddToCart(), isInCart
+ * │
+ * └── CartModal Component
+ *     Props: isOpen, onClose(), cart[], onRemoveFromCart()
+ *     │
+ *     └── CartItem Component (child of CartModal)
+ *         Props: item{}, onRemove()
+ * 
+ * STATE MANAGED IN APP:
+ * - products[]     → fetched from Fake Store API
+ * - cart[]         → items added to cart
+ * - isModalOpen    → cart modal visibility
+ * - loading        → API fetch loading state
+ * - error          → API fetch error state
+ * - toast{}        → notification state
+ * - badgeBounce    → cart badge animation trigger
+ * - selectedCategory → product filter state
+ * 
+ * ============================================================
+ */
+
+/**
  * Toast Component - Shows success/error notifications
  * @param {Object} props.toast - Toast state {show, message, type}
  * @param {Function} props.onClose - Handler to close toast
