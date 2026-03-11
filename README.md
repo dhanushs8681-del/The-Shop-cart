@@ -6,7 +6,7 @@ A fully functional, beautifully designed **Add to Cart Application** built with 
 
 ## 🌐 Live Demo
 
-🔗 **[View Live App](https://shop-cart-lokesh.netlify.app/)**
+🔗 **[View Live App](https://the-shop-cart.netlify.app/)**
 
 ---
 
@@ -127,7 +127,7 @@ This project uses a **Parent-to-Child** data flow architecture:
 ### ⚙️ Setup & Installation
 
 1. Clone the repository:
-   git clone [https://github.com/Lokesh-web16/shop-cart.git](https://github.com/Lokesh-web16/shop-cart.git)
+   git clone [https://github.com/dhanushs8681-del/The-Shop-cart.git)](https://github.com/dhanushs8681-del/The-Shop-cart.git)
 
 2. Install dependencies:
    npm install
